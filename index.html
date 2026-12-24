@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لجنات</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #1a0a14; color: #fff; text-align: center; }
+  section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .hidden { display: none; }
+  #countdown { font-size: 2.2rem; margin-top: 16px; }
+  h1 { color: #ff8fb1; }
+  .slide { max-width: 420px; width: 100%; }
+  .slide img { width: 100%; max-height: 60vh; object-fit: contain; border-radius: 16px; }
+  .slide p { font-size: 1.3rem; line-height: 1.8; }
+  button { background: #ff4d82; color: #fff; border: none; border-radius: 24px; padding: 12px 28px; font-size: 1.1rem; margin: 8px; }
+  textarea { width: 100%; max-width: 420px; border-radius: 12px; padding: 12px; font-size: 1rem; }
+  label { display: block; margin: 16px 0 8px; font-size: 1.15rem; }
+</style>
+</head>
+<body>
+
+<section id="waiting">
+  <h1>💌 هدية لجنات</h1>
+  <p>الرسالة دي هتتفتح مع أول لحظة في السنة الجديدة</p>
+  <div id="countdown"></div>
+</section>
+
+<section id="gift" class="hidden">
+  <div class="slide">
+    <img id="slideImg" alt="">
+    <p id="slideText"></p>
+  </div>
+  <button id="nextBtn">التالي ❤️</button>
+</section>
+
+<section id="questions" class="hidden">
+  <h1>عندي ليكي كام سؤال 💕</h1>
+  <label>هل نكمّل مع بعض؟</label>
+  <textarea id="q1" rows="2"></textarea>
+  <label>هل إنتي مبسوطة معايا؟</label>
+  <textarea id="q2" rows="2"></textarea>
+  <label>إيه رأيك في علاقتنا؟</label>
+  <textarea id="q3" rows="3"></textarea>
+  <button id="sendBtn">ابعتي إجاباتك 💌</button>
+</section>
+
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+  const targetDate = new Date('2027-01-01T00:00:00+02:00');
+  const myNumber = '201099073551';
+  const slides = [
+    { img: 'photo1.jpg', text: 'كل سنه وانتى طيبه ي روح قلبى و حبيت ابدأ السنه بيكى وانتى معايا و جمبى دايما' },
+    { img: 'photo2.jpg', text: 'بحبك اوى وبحب ضحكتك و بحب كل حاجه فيكى بجد من صغيرها لكبيرها عنيكى و رموشك و ضحكتك و شفايفك يعينى على شفايفك بحبك اوى والله' },
+    { img: 'photo3.jpg', text: 'فاكره اول مره شوفتك فيها بجد من ساعتها وانا حياتى اتغيرت للاحلى بجد حياتى بقا ليها طعم بموجود فيها' },
+    { img: 'photo4.jpg', text: 'نفسى كل سنه تكونى معايا و نفضل دايما مع بعض ي حبيبتى و ربنا يخليكى ليا و ميحرمنيش منك و عندى ليكى كام سؤال جاوبى من قلبك انا عارفهم بس بحب اسمعهم' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let i = 0;
+  let timer;
+
+  function showSlide() {
+    $('slideImg').src = slides[i].img;
+    $('slideText').textContent = slides[i].text;
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function tick() {
+    const diff = targetDate - new Date();
+    if (diff <= 0) {
+      clearInterval(timer);
+      $('waiting').classList.add('hidden');
+      $('gift').classList.remove('hidden');
+      showSlide();
+      $('song').play().catch(() => {});
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff % 86400000 / 3600000);
+    const m = Math.floor(diff % 3600000 / 60000);
+    const s = Math.floor(diff % 60000 / 1000);
+    $('countdown').textContent = (d > 0 ? d + ' يوم ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+
+  $('nextBtn').onclick = () => {
+    if ($('song').paused) $('song').play().catch(() => {});
+    i++;
+    if (i >= slides.length) {
+      $('gift').classList.add('hidden');
+      $('questions').classList.remove('hidden');
+      return;
+    }
+    showSlide();
+  };
+
+  $('sendBtn').onclick = () => {
+    const msg = 'إجابات جنات:\n\nهل نكمل مع بعض؟ ' + $('q1').value +
+      '\n\nهل مبسوطة معايا؟ ' + $('q2').value +
+      '\n\nرأيها في علاقتنا: ' + $('q3').value;
+    window.location.href = 'https://wa.me/' + myNumber + '?text=' + encodeURIComponent(msg);
+  };
+
+  timer = setInterval(tick, 1000);
+  tick();
+</script>
+</body>
+</html>

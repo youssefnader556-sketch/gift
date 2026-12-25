@@ -5,107 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لجنات</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #1a0a14; color: #fff; text-align: center; }
-  section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
-  .hidden { display: none; }
-  #countdown { font-size: 2.2rem; margin-top: 16px; }
-  h1 { color: #ff8fb1; }
-  .slide { max-width: 420px; width: 100%; }
-  .slide img { width: 100%; max-height: 60vh; object-fit: contain; border-radius: 16px; }
-  .slide p { font-size: 1.3rem; line-height: 1.8; }
-  button { background: #ff4d82; color: #fff; border: none; border-radius: 24px; padding: 12px 28px; font-size: 1.1rem; margin: 8px; }
-  textarea { width: 100%; max-width: 420px; border-radius: 12px; padding: 12px; font-size: 1rem; }
-  label { display: block; margin: 16px 0 8px; font-size: 1.15rem; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: radial-gradient(circle at top, #3a0f2a, #12050d); color: #fff; text-align: center; overflow-x: hidden; }
+section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+.hidden { display: none !important; }
+h1 { color: #ff8fb1; }
+#countdown { font-size: 2.2rem; margin-top: 16px; }
+button { background: #ff4d82; color: #fff; border: none; border-radius: 24px; padding: 12px 28px; font-size: 1.1rem; margin: 8px; }
+
+/* الظرف */
+.envelope { position: relative; width: 280px; height: 190px; background: #e8577f; border-radius: 8px; margin-top: 140px; }
+.envelope .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 110px solid #c93a63; transform-origin: top; transition: transform .8s; z-index: 3; }
+.envelope .front { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 140px solid #f0698d; border-right: 140px solid #f0698d; border-top: 95px solid transparent; border-bottom: 95px solid #f0698d; z-index: 2; border-radius: 0 0 8px 8px; }
+.card { position: absolute; left: 15px; width: 250px; bottom: 10px; background: #fff; color: #333; border-radius: 12px; padding: 12px; z-index: 1; transition: transform 1s .6s, z-index 0s .6s; text-align: center; }
+.card img { width: 100%; max-height: 220px; object-fit: contain; border-radius: 8px; }
+.card p { margin: 10px 0 0; font-size: 1rem; line-height: 1.7; opacity: 0; transition: opacity 1s 1.4s; }
+.envelope.open .flap { transform: rotateX(180deg); z-index: 0; }
+.envelope.open .card { transform: translateY(-250px) scale(1.25); z-index: 4; }
+.envelope.open .card p { opacity: 1; }
+
+.q { max-width: 420px; width: 100%; margin: 12px 0; animation: pop .6s; }
+.q button { min-width: 110px; }
+.q button.chosen { background: #fff; color: #ff4d82; }
+@keyframes pop { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+textarea { width: 100%; border-radius: 12px; padding: 12px; font-size: 1rem; }
 </style>
 </head>
 <body>
 
 <section id="waiting">
   <h1>💌 هدية لجنات</h1>
-  <p>الرسالة دي هتتفتح مع أول لحظة في السنة الجديدة</p>
+  <p>الرسالة دي هتتفتح من أول لحظة في السنة الجديدة</p>
   <div id="countdown"></div>
 </section>
 
+<section id="start" class="hidden">
+  <h1>كل سنة وإنتي طيبة يا جنات ❤️</h1>
+  <p>دوسي على الزرار عشان تفتحي الهدية</p>
+  <button id="openBtn">افتحي الهدية 💌</button>
+</section>
+
 <section id="gift" class="hidden">
-  <div class="slide">
-    <img id="slideImg" alt="">
-    <p id="slideText"></p>
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+    <div class="card"><img id="slideImg" alt=""><p id="slideText"></p></div>
+    <div class="front"></div>
   </div>
-  <button id="nextBtn">التالي ❤️</button>
+  <button id="nextBtn" style="margin-top:60px">التالي ❤️</button>
 </section>
 
 <section id="questions" class="hidden">
   <h1>عندي ليكي كام سؤال 💕</h1>
-  <label>هل نكمّل مع بعض؟</label>
-  <textarea id="q1" rows="2"></textarea>
-  <label>هل إنتي مبسوطة معايا؟</label>
-  <textarea id="q2" rows="2"></textarea>
-  <label>إيه رأيك في علاقتنا؟</label>
-  <textarea id="q3" rows="3"></textarea>
-  <button id="sendBtn">ابعتي إجاباتك 💌</button>
+  <div class="q" id="q1box">
+    <p>هل نكمّل مع بعض؟</p>
+    <button data-a="أكيد">أكيد</button>
+    <button data-a="لأ">لأ</button>
+  </div>
+  <div class="q hidden" id="q2box">
+    <p>هل إنتي مبسوطة معايا؟</p>
+    <button data-a="أكيد">أكيد</button>
+    <button data-a="لأ">لأ</button>
+  </div>
+  <div class="q hidden" id="q3box">
+    <p>إيه رأيك في علاقتنا؟</p>
+    <textarea id="q3" rows="3"></textarea>
+    <button id="sendBtn">ابعتي إجاباتك 💌</button>
+  </div>
 </section>
 
-<audio id="song" src="song.mp3" loop></audio>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
 
 <script>
-  const targetDate = new Date('2026-12-25T13:40:00+02:00');
-  const myNumber = '201099073551';
-  const slides = [
-    { img: 'photo1.jpg', text: 'كل سنه وانتى طيبه ي روح قلبى و حبيت ابدأ السنه بيكى وانتى معايا و جمبى دايما' },
-    { img: 'photo2.jpg', text: 'بحبك اوى وبحب ضحكتك و بحب كل حاجه فيكى بجد من صغيرها لكبيرها عنيكى و رموشك و ضحكتك و شفايفك يعينى على شفايفك بحبك اوى والله' },
-    { img: 'photo3.jpg', text: 'فاكره اول مره شوفتك فيها بجد من ساعتها وانا حياتى اتغيرت للاحلى بجد حياتى بقا ليها طعم بموجود فيها' },
-    { img: 'photo4.jpg', text: 'نفسى كل سنه تكونى معايا و نفضل دايما مع بعض ي حبيبتى و ربنا يخليكى ليا و ميحرمنيش منك و عندى ليكى كام سؤال جاوبى من قلبك انا عارفهم بس بحب اسمعهم' }
-  ];
+const targetDate = new Date('2027-01-01T00:00:00+02:00');
+const myNumber = '201099073551';
+const slides = [
+  { img: 'photo1.jpg', text: 'كل سنه وانتى طيبه ي روح قلبى و حبيت ابدأ السنه بيكى وانتى معايا و جمبى دايما' },
+  { img: 'photo2.jpg', text: 'بحبك اوى وبحب ضحكتك و بحب كل حاجه فيكى بجد من صغيرها لكبيرها عنيكى و رموشك و ضحكتك و شفايفك يعينى على شفايفك بحبك اوى والله' },
+  { img: 'photo3.jpg', text: 'فاكره اول مره شوفتك فيها بجد من ساعتها وانا حياتى اتغيرت للاحلى بجد حياتى بقا ليها طعم بموجود فيها' },
+  { img: 'photo4.jpg', text: 'نفسى كل سنه تكونى معايا و نفضل دايما مع بعض ي حبيبتى و ربنا يخليكى ليا و ميحرمنيش منك و عندى ليكى كام سؤال جاوبى من قلبك انا عارفهم بس بحب اسمعهم' }
+];
+const $ = id => document.getElementById(id);
+const answers = [];
+let i = 0, timer;
 
-  const $ = id => document.getElementById(id);
-  let i = 0;
-  let timer;
+function pad(n) { return String(n).padStart(2, '0'); }
 
-  function showSlide() {
-    $('slideImg').src = slides[i].img;
-    $('slideText').textContent = slides[i].text;
+function ready() {
+  clearInterval(timer);
+  $('waiting').classList.add('hidden');
+  $('start').classList.remove('hidden');
+}
+
+function tick() {
+  if (location.search.includes('test')) { ready(); return; }
+  const diff = targetDate - new Date();
+  if (diff <= 0) { ready(); return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  $('countdown').textContent = (d > 0 ? d + ' يوم ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
+}
+
+function showSlide() {
+  const env = $('env');
+  env.classList.remove('open');
+  $('slideImg').src = slides[i].img;
+  $('slideText').textContent = slides[i].text;
+  setTimeout(() => env.classList.add('open'), 400);
+}
+
+$('openBtn').onclick = () => {
+  $('song').play().catch(() => {});
+  $('start').classList.add('hidden');
+  $('gift').classList.remove('hidden');
+  showSlide();
+};
+
+$('nextBtn').onclick = () => {
+  i++;
+  if (i >= slides.length) {
+    $('gift').classList.add('hidden');
+    $('questions').classList.remove('hidden');
+    return;
   }
+  showSlide();
+};
 
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function tick() {
-    const diff = targetDate - new Date();
-    if (diff <= 0) {
-      clearInterval(timer);
-      $('waiting').classList.add('hidden');
-      $('gift').classList.remove('hidden');
-      showSlide();
-      $('song').play().catch(() => {});
-      return;
-    }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor(diff % 86400000 / 3600000);
-    const m = Math.floor(diff % 3600000 / 60000);
-    const s = Math.floor(diff % 60000 / 1000);
-    $('countdown').textContent = (d > 0 ? d + ' يوم ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
-  }
-
-  $('nextBtn').onclick = () => {
-    if ($('song').paused) $('song').play().catch(() => {});
-    i++;
-    if (i >= slides.length) {
-      $('gift').classList.add('hidden');
-      $('questions').classList.remove('hidden');
-      return;
-    }
-    showSlide();
+document.querySelectorAll('#q1box button, #q2box button').forEach(b => {
+  b.onclick = () => {
+    const box = b.parentElement;
+    box.querySelectorAll('button').forEach(x => x.classList.remove('chosen'));
+    b.classList.add('chosen');
+    if (box.id === 'q1box') { answers[0] = b.dataset.a; $('q2box').classList.remove('hidden'); }
+    else { answers[1] = b.dataset.a; $('q3box').classList.remove('hidden'); }
   };
+});
 
-  $('sendBtn').onclick = () => {
-    const msg = 'إجابات جنات:\n\nهل نكمل مع بعض؟ ' + $('q1').value +
-      '\n\nهل مبسوطة معايا؟ ' + $('q2').value +
-      '\n\nرأيها في علاقتنا: ' + $('q3').value;
-    window.location.href = 'https://wa.me/' + myNumber + '?text=' + encodeURIComponent(msg);
-  };
+$('sendBtn').onclick = () => {
+  const msg = 'إجابات جنات:\n\nهل نكمل مع بعض؟ ' + (answers[0] || '') +
+    '\n\nهل مبسوطة معايا؟ ' + (answers[1] || '') +
+    '\n\nرأيها في علاقتنا: ' + $('q3').value;
+  window.location.href = 'https://wa.me/' + myNumber + '?text=' + encodeURIComponent(msg);
+};
 
-  timer = setInterval(tick, 1000);
-  tick();
+timer = setInterval(tick, 1000);
+tick();
 </script>
 </body>
 </html>

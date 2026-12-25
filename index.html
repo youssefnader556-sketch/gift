@@ -1,79 +1,89 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang='ar' dir='rtl'>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
 <title>لجنات</title>
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: radial-gradient(circle at top, #3a0f2a, #12050d); color: #fff; text-align: center; overflow-x: hidden; }
-section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
-.hidden { display: none !important; }
-h1 { color: #ff8fb1; }
-#countdown { font-size: 2.2rem; margin-top: 16px; }
-button { background: #ff4d82; color: #fff; border: none; border-radius: 24px; padding: 12px 28px; font-size: 1.1rem; margin: 8px; }
-
-/* الظرف */
-.envelope { position: relative; width: 280px; height: 190px; background: #e8577f; border-radius: 8px; margin-top: 140px; }
-.envelope .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 110px solid #c93a63; transform-origin: top; transition: transform .8s; z-index: 3; }
-.envelope .front { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 140px solid #f0698d; border-right: 140px solid #f0698d; border-top: 95px solid transparent; border-bottom: 95px solid #f0698d; z-index: 2; border-radius: 0 0 8px 8px; }
-.card { position: absolute; left: 15px; width: 250px; bottom: 10px; background: #fff; color: #333; border-radius: 12px; padding: 12px; z-index: 1; transition: transform 1s .6s, z-index 0s .6s; text-align: center; }
-.card img { width: 100%; max-height: 220px; object-fit: contain; border-radius: 8px; }
-.card p { margin: 10px 0 0; font-size: 1rem; line-height: 1.7; opacity: 0; transition: opacity 1s 1.4s; }
-.envelope.open .flap { transform: rotateX(180deg); z-index: 0; }
-.envelope.open .card { transform: translateY(-250px) scale(1.25); z-index: 4; }
-.envelope.open .card p { opacity: 1; }
-
-.q { max-width: 420px; width: 100%; margin: 12px 0; animation: pop .6s; }
-.q button { min-width: 110px; }
-.q button.chosen { background: #fff; color: #ff4d82; }
-@keyframes pop { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-textarea { width: 100%; border-radius: 12px; padding: 12px; font-size: 1rem; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#3a0f2a,#12050d);color:#fff;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.hidden{display:none!important}
+h1{color:#ff8fb1}
+#countdown{font-size:2.2rem;margin-top:16px}
+button{background:#ff4d82;color:#fff;border:none;border-radius:24px;padding:12px 28px;font-size:1.1rem;margin:8px}
+#musicBox{position:fixed;top:8px;left:8px;z-index:50;display:flex;align-items:center;gap:6px;font-size:.8rem}
+#musicBox button{padding:6px 12px;margin:0}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:up 7s linear forwards;z-index:0}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.stage{position:relative;width:280px;height:440px}
+.env{position:absolute;bottom:0;left:10px;width:260px;height:170px;background:#e8577f;border-radius:8px;opacity:0}
+.env.drop{animation:drop .9s forwards}
+@keyframes drop{0%{opacity:0;transform:translateY(90px) rotate(-6deg)}60%{opacity:1;transform:translateY(-12px) rotate(2deg)}100%{opacity:1;transform:none}}
+.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-top:100px solid #c93a63;transform-origin:top;transition:transform .8s;z-index:3}
+.front{position:absolute;left:0;bottom:0;width:0;height:0;border-left:130px solid #f0698d;border-right:130px solid #f0698d;border-top:85px solid transparent;border-bottom:85px solid #f0698d;border-radius:0 0 8px 8px;z-index:2}
+.card{position:absolute;left:20px;bottom:10px;width:220px;background:#fff;border-radius:10px;padding:8px;z-index:1;opacity:0;transition:transform 1.3s cubic-bezier(.2,.9,.3,1.15) .7s,opacity .5s .7s}
+.card img{display:block;width:100%;height:200px;object-fit:cover;border-radius:6px}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .card{opacity:1;transform:translateY(-190px) rotate(-2deg);z-index:4}
+.txt{max-width:340px;font-size:1.15rem;line-height:1.9;margin-top:14px;opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
+.txt.show{opacity:1;transform:none}
+.q{max-width:420px;width:100%;margin:14px 0;animation:pop .6s}
+.q p{font-size:1.2rem}
+.q button.chosen{background:#fff;color:#ff4d82}
+.no{z-index:40}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+textarea{width:100%;border-radius:12px;padding:12px;font-size:1rem}
 </style>
 </head>
 <body>
 
-<section id="waiting">
+<div id='musicBox'><button id='musicBtn'>🎵</button><span id='musicMsg'></span></div>
+
+<section id='waiting'>
   <h1>💌 هدية لجنات</h1>
   <p>الرسالة دي هتتفتح من أول لحظة في السنة الجديدة</p>
-  <div id="countdown"></div>
+  <div id='countdown'></div>
 </section>
 
-<section id="start" class="hidden">
+<section id='start' class='hidden'>
   <h1>كل سنة وإنتي طيبة يا جنات ❤️</h1>
   <p>دوسي على الزرار عشان تفتحي الهدية</p>
-  <button id="openBtn">افتحي الهدية 💌</button>
+  <button id='openBtn'>افتحي الهدية 💌</button>
 </section>
 
-<section id="gift" class="hidden">
-  <div class="envelope" id="env">
-    <div class="flap"></div>
-    <div class="card"><img id="slideImg" alt=""><p id="slideText"></p></div>
-    <div class="front"></div>
+<section id='gift' class='hidden'>
+  <div class='stage'>
+    <div class='env' id='env'>
+      <div class='flap'></div>
+      <div class='card'><img id='slideImg' alt=''></div>
+      <div class='front'></div>
+    </div>
   </div>
-  <button id="nextBtn" style="margin-top:60px">التالي ❤️</button>
+  <div class='txt' id='txt'></div>
+  <button id='nextBtn'>التالي ❤️</button>
 </section>
 
-<section id="questions" class="hidden">
+<section id='questions' class='hidden'>
   <h1>عندي ليكي كام سؤال 💕</h1>
-  <div class="q" id="q1box">
+  <div class='q' id='q1box'>
     <p>هل نكمّل مع بعض؟</p>
-    <button data-a="أكيد">أكيد</button>
-    <button data-a="لأ">لأ</button>
+    <button class='yes'>أكيد</button>
+    <button class='no'>لأ</button>
   </div>
-  <div class="q hidden" id="q2box">
+  <div class='q hidden' id='q2box'>
     <p>هل إنتي مبسوطة معايا؟</p>
-    <button data-a="أكيد">أكيد</button>
-    <button data-a="لأ">لأ</button>
+    <button class='yes'>أكيد</button>
+    <button class='no'>لأ</button>
   </div>
-  <div class="q hidden" id="q3box">
+  <div class='q hidden' id='q3box'>
     <p>إيه رأيك في علاقتنا؟</p>
-    <textarea id="q3" rows="3"></textarea>
-    <button id="sendBtn">ابعتي إجاباتك 💌</button>
+    <textarea id='q3' rows='3'></textarea>
+    <button id='sendBtn'>ابعتي إجاباتك 💌</button>
   </div>
 </section>
 
-<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id='song' src='song.mp3' loop preload='auto' playsinline></audio>
 
 <script>
 const targetDate = new Date('2027-01-01T00:00:00+02:00');
@@ -85,10 +95,21 @@ const slides = [
   { img: 'photo4.jpg', text: 'نفسى كل سنه تكونى معايا و نفضل دايما مع بعض ي حبيبتى و ربنا يخليكى ليا و ميحرمنيش منك و عندى ليكى كام سؤال جاوبى من قلبك انا عارفهم بس بحب اسمعهم' }
 ];
 const $ = id => document.getElementById(id);
+const song = $('song');
 const answers = [];
 let i = 0, timer;
 
 function pad(n) { return String(n).padStart(2, '0'); }
+
+function playSong() {
+  const p = song.play();
+  if (p && p.then) {
+    p.then(() => { $('musicMsg').textContent = ''; })
+     .catch(() => { $('musicMsg').textContent = 'دوسي على 🎵 عشان الأغنية تشتغل'; });
+  }
+}
+song.addEventListener('error', () => { $('musicMsg').textContent = 'الأغنية مش بتتحمل، الملف song.mp3 فيه مشكلة'; });
+$('musicBtn').onclick = () => { if (song.paused) playSong(); else song.pause(); };
 
 function ready() {
   clearInterval(timer);
@@ -97,7 +118,7 @@ function ready() {
 }
 
 function tick() {
-  if (location.search.includes('test')) { ready(); return; }
+  if (location.search.indexOf('test') > -1) { ready(); return; }
   const diff = targetDate - new Date();
   if (diff <= 0) { ready(); return; }
   const d = Math.floor(diff / 86400000);
@@ -108,21 +129,26 @@ function tick() {
 }
 
 function showSlide() {
-  const env = $('env');
-  env.classList.remove('open');
+  const env = $('env'), t = $('txt');
+  env.classList.remove('open', 'drop');
+  t.classList.remove('show');
   $('slideImg').src = slides[i].img;
-  $('slideText').textContent = slides[i].text;
-  setTimeout(() => env.classList.add('open'), 400);
+  t.textContent = slides[i].text;
+  void env.offsetWidth;
+  env.classList.add('drop');
+  setTimeout(() => env.classList.add('open'), 1100);
+  setTimeout(() => t.classList.add('show'), 2600);
 }
 
 $('openBtn').onclick = () => {
-  $('song').play().catch(() => {});
+  playSong();
   $('start').classList.add('hidden');
   $('gift').classList.remove('hidden');
   showSlide();
 };
 
 $('nextBtn').onclick = () => {
+  if (song.paused) playSong();
   i++;
   if (i >= slides.length) {
     $('gift').classList.add('hidden');
@@ -132,22 +158,58 @@ $('nextBtn').onclick = () => {
   showSlide();
 };
 
-document.querySelectorAll('#q1box button, #q2box button').forEach(b => {
+document.querySelectorAll('.q .yes').forEach(b => {
   b.onclick = () => {
     const box = b.parentElement;
-    box.querySelectorAll('button').forEach(x => x.classList.remove('chosen'));
+    box.querySelector('.no').style.display = 'none';
     b.classList.add('chosen');
-    if (box.id === 'q1box') { answers[0] = b.dataset.a; $('q2box').classList.remove('hidden'); }
-    else { answers[1] = b.dataset.a; $('q3box').classList.remove('hidden'); }
+    b.disabled = true;
+    if (box.id === 'q1box') { answers[0] = 'أكيد'; $('q2box').classList.remove('hidden'); }
+    else { answers[1] = 'أكيد'; $('q3box').classList.remove('hidden'); }
   };
 });
 
+function dodge(no) {
+  const yes = no.parentElement.querySelector('.yes');
+  const yr = yes.getBoundingClientRect();
+  const w = no.offsetWidth, h = no.offsetHeight;
+  let x = 10, y = 60;
+  for (let k = 0; k < 40; k++) {
+    x = Math.random() * (window.innerWidth - w - 20) + 10;
+    y = Math.random() * (window.innerHeight - h - 80) + 50;
+    const apart = x + w < yr.left - 20 || x > yr.right + 20 || y + h < yr.top - 20 || y > yr.bottom + 20;
+    if (apart) break;
+  }
+  no.style.position = 'fixed';
+  no.style.left = x + 'px';
+  no.style.top = y + 'px';
+}
+
+document.querySelectorAll('.q .no').forEach(no => {
+  ['pointerenter', 'pointerdown', 'touchstart', 'mouseover', 'click'].forEach(ev => {
+    no.addEventListener(ev, e => { e.preventDefault(); dodge(no); }, { passive: false });
+  });
+});
+
 $('sendBtn').onclick = () => {
-  const msg = 'إجابات جنات:\n\nهل نكمل مع بعض؟ ' + (answers[0] || '') +
-    '\n\nهل مبسوطة معايا؟ ' + (answers[1] || '') +
-    '\n\nرأيها في علاقتنا: ' + $('q3').value;
+  const NL = '\n';
+  const msg = 'إجابات جنات:' + NL + NL +
+    'هل نكمل مع بعض؟ ' + (answers[0] || '') + NL + NL +
+    'هل مبسوطة معايا؟ ' + (answers[1] || '') + NL + NL +
+    'رأيها في علاقتنا: ' + $('q3').value;
   window.location.href = 'https://wa.me/' + myNumber + '?text=' + encodeURIComponent(msg);
 };
+
+function heart() {
+  const el = document.createElement('div');
+  el.className = 'heart';
+  el.textContent = ['❤️', '💕', '💗'][Math.floor(Math.random() * 3)];
+  el.style.left = Math.random() * 95 + 'vw';
+  el.style.fontSize = (14 + Math.random() * 18) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 7000);
+}
+setInterval(heart, 900);
 
 timer = setInterval(tick, 1000);
 tick();

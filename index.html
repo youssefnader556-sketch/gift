@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#3a0f2a,#12050d);color:#fff;text-align:center;overflow-x:hidden}
-section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:130px 20px 20px}
 .hidden{display:none!important}
 h1{color:#ff8fb1}
 #countdown{font-size:2.2rem;margin-top:16px}
@@ -38,7 +38,7 @@ textarea{width:100%;border-radius:12px;padding:12px;font-size:1rem}
 </head>
 <body>
 
-<div id='musicBox'><button id='musicBtn'>🎵</button><span id='musicMsg'></span></div>
+<div id='musicBox' class='hidden'><button id='musicBtn'>🎵</button><span id='musicMsg'></span></div>
 
 <section id='waiting'>
   <h1>💌 هدية لجنات</h1>
@@ -83,7 +83,7 @@ textarea{width:100%;border-radius:12px;padding:12px;font-size:1rem}
   </div>
 </section>
 
-<audio id='song' src='song.mp3' loop preload='auto' playsinline></audio>
+<div id='yt' class='hidden' style='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:30'><iframe width='200' height='113' src='https://www.youtube.com/embed/wrC_90mngK4?playsinline=1' title='song' frameborder='0' allow='autoplay; encrypted-media' referrerpolicy='strict-origin-when-cross-origin' style='border-radius:12px'></iframe></div>
 
 <script>
 const targetDate = new Date('2027-01-01T00:00:00+02:00');
@@ -95,7 +95,8 @@ const slides = [
   { img: 'photo4.jpg', text: 'نفسى كل سنه تكونى معايا و نفضل دايما مع بعض ي حبيبتى و ربنا يخليكى ليا و ميحرمنيش منك و عندى ليكى كام سؤال جاوبى من قلبك انا عارفهم بس بحب اسمعهم' }
 ];
 const $ = id => document.getElementById(id);
-const song = $('song');
+const song = { paused: false, play() {}, pause() {}, addEventListener() {} };
+$('openBtn').addEventListener('click', () => $('yt').classList.remove('hidden'));
 const answers = [];
 let i = 0, timer;
 
